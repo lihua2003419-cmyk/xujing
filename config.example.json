@@ -1,0 +1,5 @@
+{
+  "difyRunUrl": "https://api.dify.ai/v1/workflows/run",
+  "mainWorkflowKey": "YOUR_MAIN_WORKFLOW_KEY",
+  "subWorkflowKey": "YOUR_SUB_WORKFLOW_KEY"
+}

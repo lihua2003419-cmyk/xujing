@@ -1,0 +1,77 @@
+{
+  "name": "xujing-app",
+  "version": "1.0.1",
+  "description": "序径 - AI 任务拆解桌面应用",
+  "main": "electron/main.cjs",
+  "author": "OpenAI Codex",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start:web": "node server.mjs",
+    "start:desktop": "electron .",
+    "build:win": "electron-builder --win nsis portable"
+  },
+  "build": {
+    "appId": "com.xujing.desktop.v2",
+    "productName": "序径",
+    "executableName": "序径",
+    "files": [
+      "electron/**/*",
+      "index.html",
+      "app.html",
+      "splash.html",
+      "styles.css",
+      "app.js",
+      "background-effect.js",
+      "api.js",
+      "tree.js",
+      "server.mjs",
+      "config.mjs",
+      "config.example.json",
+      "build/branding/icon.png",
+      "build/branding/icon.svg",
+      "node_modules/three/build/three.module.js",
+      "package.json"
+    ],
+    "extraFiles": [
+      {
+        "from": "config.local.json",
+        "to": "config.local.json"
+      },
+      {
+        "from": "config.example.json",
+        "to": "config.example.json"
+      }
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "asar": true,
+    "win": {
+      "icon": "build/branding/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "include": "build/installer.nsh",
+      "installerIcon": "build/branding/icon.ico",
+      "uninstallerIcon": "build/branding/icon.ico",
+      "installerHeaderIcon": "build/branding/icon.ico",
+      "shortcutName": "序径",
+      "uninstallDisplayName": "序径",
+      "artifactName": "${productName} Setup ${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName} ${version} Portable.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^37.2.1",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "three": "^0.165.0"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+release/
+config.local.json
+.DS_Store
+Thumbs.db
+*.log
+dist/
+build/branding/extracted-*.png
+build/branding/real-ico-content.png

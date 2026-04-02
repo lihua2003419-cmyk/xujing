@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>序径 · 工作台</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="./styles.css?v=20260402a" />
+</head>
+<body class="site-app">
+  <section class="hero-shell hero-shell-app">
+    <video
+      class="hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true"
+    >
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260217_030345_246c0224-10a4-422c-b324-070b7c0eceda.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <header class="navbar">
+        <div class="nav-left nav-left-app">
+          <a href="./index.html" class="logo-wordmark" aria-label="序径首页">序径</a>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <span class="nav-caption">任务拆解工作台</span>
+        </div>
+
+        <div class="workspace-project-shell" aria-label="当前项目状态">
+          <span class="workspace-project-label">当前项目</span>
+          <div class="workspace-project-main">
+            <strong id="projectNameLabel" class="workspace-project-name">未命名任务</strong>
+            <span id="projectSaveStatus" class="workspace-project-status is-idle">待创建</span>
+          </div>
+        </div>
+
+        <div class="nav-actions nav-actions-app">
+          <a href="./index.html" class="workspace-nav-link">返回首页</a>
+          <button id="newTaskBtn" type="button" class="workspace-nav-button">新建任务</button>
+          <button id="aboutAppBtn" type="button" class="workspace-nav-button">关于序径</button>
+          <div id="recentProjectsDropdown" class="recent-shell">
+            <button
+              id="recentProjectsTrigger"
+              type="button"
+              class="recent-trigger"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="recentProjectsMenu"
+            >
+              <span>最近项目</span>
+              <span id="recentProjectsCount" class="recent-count">0</span>
+              <span class="recent-chevron" aria-hidden="true">
+                <svg viewBox="0 0 14 14" fill="none">
+                  <path d="M3.25 5.25L7 9L10.75 5.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </button>
+            <div id="recentProjectsMenu" class="recent-menu" role="menu" hidden>
+              <div id="recentProjectsList" class="recent-list"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section id="appPanel" class="app-panel app-panel-ready app-panel-workspace" aria-label="任务拆解工作区">
+          <div class="panel-head">
+            <div class="panel-copy">
+              <span class="panel-eyebrow">AI TASK WORKSPACE</span>
+              <h1 class="panel-title">让目标、路径与进度，同屏呈现</h1>
+              <p class="panel-description">从主目标出发，继续细化每一个节点，直到任务真正可以开始执行。</p>
+            </div>
+            <div id="panelStatus" class="panel-status panel-status-ready">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="panelStatusLabel">等待开始</span>
+            </div>
+          </div>
+
+          <div class="toolbar-card">
+            <div class="toolbar">
+              <input id="taskInput" type="text" placeholder="输入主任务，例如：开发一个 AI 任务拆解应用" />
+              <div class="select-shell" id="granularityDropdown">
+                <select id="granularitySelect" aria-label="拆解粒度">
+                  <option value="极简">极简</option>
+                  <option value="标准" selected>标准</option>
+                  <option value="详细">详细</option>
+                </select>
+                <button
+                  id="granularityTrigger"
+                  class="select-trigger"
+                  type="button"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                  aria-controls="granularityMenu"
+                >
+                  <span id="granularityValue" class="select-value">标准</span>
+                  <span class="select-chevron" aria-hidden="true">
+                    <svg viewBox="0 0 14 14" fill="none">
+                      <path d="M3.25 5.25L7 9L10.75 5.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+                <div id="granularityMenu" class="select-menu" role="listbox" aria-label="拆解粒度" hidden>
+                  <button type="button" class="select-option" role="option" data-value="极简" aria-selected="false">极简</button>
+                  <button type="button" class="select-option" role="option" data-value="标准" aria-selected="true">标准</button>
+                  <button type="button" class="select-option" role="option" data-value="详细" aria-selected="false">详细</button>
+                </div>
+              </div>
+              <button id="buildBtn" type="button" class="build-button">开始拆解</button>
+            </div>
+
+          </div>
+
+          <section class="project-showcase" aria-labelledby="recentProjectsSectionTitle">
+            <div class="project-showcase-head">
+              <div>
+                <span class="project-showcase-label">PROJECTS</span>
+                <h2 id="recentProjectsSectionTitle" class="project-showcase-title">最近项目</h2>
+              </div>
+              <p class="project-showcase-note">保留最近处理过的目标，随时恢复到工作台继续拆解与追踪。</p>
+            </div>
+
+            <div id="recentProjectsCards" class="project-card-grid"></div>
+          </section>
+
+          <div class="workspace-grid">
+            <aside class="workspace-side">
+              <section class="workspace-card">
+                <span class="workspace-label">当前目标</span>
+                <strong id="currentTaskValue" class="workspace-value">等待输入</strong>
+                <p class="workspace-note">从一个明确目标开始，后续所有节点都会围绕它展开。</p>
+              </section>
+
+              <section class="workspace-card">
+                <span class="workspace-label">拆解粒度</span>
+                <strong id="currentGranularityValue" class="workspace-value">标准</strong>
+                <p class="workspace-note">按当前复杂度生成任务树，可随时切换后重新拆解。</p>
+              </section>
+
+              <section class="workspace-card workspace-card-highlight">
+                <span class="workspace-label">完成进度</span>
+                <strong id="progressSummary" class="workspace-value" aria-live="polite">待生成</strong>
+                <p class="workspace-note">勾选节点后会自动记录完成状态，并同步更新整体进度。</p>
+              </section>
+
+              <section class="workspace-card detail-card">
+                <div class="detail-card-head">
+                  <div>
+                    <span class="workspace-label">当前节点</span>
+                    <h3 id="detailTitle" class="detail-title">尚未选择节点</h3>
+                  </div>
+                  <span id="detailStatus" class="detail-status">待选择</span>
+                </div>
+
+                <p id="detailPath" class="detail-path">从任务树中选择一个节点，这里会显示它所在的执行路径。</p>
+                <div id="detailBreadcrumb" class="detail-breadcrumb" aria-label="当前路径"></div>
+
+                <div class="detail-metrics">
+                  <div class="detail-metric">
+                    <span class="detail-metric-label">层级</span>
+                    <strong id="detailDepth" class="detail-metric-value">—</strong>
+                  </div>
+                  <div class="detail-metric">
+                    <span class="detail-metric-label">子任务</span>
+                    <strong id="detailChildrenCount" class="detail-metric-value">—</strong>
+                  </div>
+                  <div class="detail-metric">
+                    <span class="detail-metric-label">状态</span>
+                    <strong id="detailLoaded" class="detail-metric-value">—</strong>
+                  </div>
+                </div>
+
+                <div class="detail-editor">
+                  <label class="detail-editor-label" for="detailEditInput">节点名称</label>
+                  <div class="detail-editor-row">
+                    <input id="detailEditInput" class="detail-editor-input" type="text" placeholder="为当前节点命名" disabled />
+                    <button id="detailSaveBtn" type="button" class="detail-editor-button" disabled>保存</button>
+                    <button id="detailResetBtn" type="button" class="detail-editor-button detail-editor-button-secondary" disabled>重置</button>
+                  </div>
+                </div>
+
+                <p id="detailHint" class="detail-hint">先生成任务树，再选中某个节点继续细化或记录完成。</p>
+
+                <div class="detail-actions">
+                  <button id="detailExpandBtn" type="button" class="detail-action-button" disabled>展开节点</button>
+                  <button id="detailRefineBtn" type="button" class="detail-action-button detail-action-button-primary" disabled>继续细化</button>
+                </div>
+              </section>
+
+              <section class="workspace-card activity-card">
+                <div class="activity-card-head">
+                  <span class="workspace-label">最近操作</span>
+                  <button id="activityClearBtn" type="button" class="activity-clear-button">清空</button>
+                </div>
+                <ul id="activityList" class="activity-list" aria-live="polite">
+                  <li class="activity-empty">你的操作记录会显示在这里。</li>
+                </ul>
+              </section>
+            </aside>
+
+            <section class="workspace-main">
+              <div class="workspace-main-head">
+                <div>
+                  <span class="workspace-label">任务树</span>
+                  <h2 class="workspace-main-title">执行路径</h2>
+                </div>
+                <p class="workspace-main-tip">点击节点继续细化，点击复选框记录完成。</p>
+              </div>
+
+              <p class="hint">复杂目标不需要一次想清。先得到结构，再逐层收敛到下一步动作。</p>
+              <div id="message" class="message info" aria-live="polite"></div>
+
+              <div id="treeEmpty" class="tree-empty">
+                <span class="tree-empty-badge">READY</span>
+                <h4 class="tree-empty-title">从一个主目标开始构建路径</h4>
+                <p class="tree-empty-text">输入你的目标，系统会生成第一层任务树。之后每一次展开，都会更接近真正可执行的下一步。</p>
+              </div>
+
+              <ul id="treeRoot" class="tree-root"></ul>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </section>
+
+  <div id="projectDeleteDialog" class="confirm-dialog" hidden>
+    <div id="projectDeleteBackdrop" class="confirm-dialog-backdrop" aria-hidden="true"></div>
+    <div
+      class="confirm-dialog-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="projectDeleteTitle"
+      aria-describedby="projectDeleteText"
+    >
+      <span class="confirm-dialog-label">删除最近项目</span>
+      <h3 id="projectDeleteTitle" class="confirm-dialog-title">确认移除这条项目记录？</h3>
+      <div class="confirm-dialog-project">
+        <span class="confirm-dialog-project-label">项目</span>
+        <strong id="projectDeleteName" class="confirm-dialog-project-name">未命名任务</strong>
+      </div>
+      <p id="projectDeleteText" class="confirm-dialog-text">这只会从最近项目列表中移除入口，不会删除你已经生成过的任务内容。</p>
+      <div class="confirm-dialog-actions">
+        <button id="projectDeleteCancelBtn" type="button" class="confirm-dialog-button confirm-dialog-button-secondary">取消</button>
+        <button id="projectDeleteConfirmBtn" type="button" class="confirm-dialog-button confirm-dialog-button-danger">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="aboutDialog" class="confirm-dialog about-dialog" hidden>
+    <div id="aboutBackdrop" class="confirm-dialog-backdrop" aria-hidden="true"></div>
+    <div
+      class="confirm-dialog-panel about-dialog-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="aboutDialogTitle"
+      aria-describedby="aboutDialogText"
+    >
+      <div class="about-dialog-head">
+        <img class="about-dialog-icon" src="./build/branding/icon.png" alt="序径图标" />
+        <div>
+          <span class="confirm-dialog-label">About Xujing</span>
+          <h3 id="aboutDialogTitle" class="confirm-dialog-title">序径</h3>
+        </div>
+      </div>
+      <p id="aboutDialogText" class="confirm-dialog-text">将复杂目标拆解为清晰路径，逐层细化，直到真正可以开始执行。</p>
+      <div class="about-dialog-meta">
+        <div class="about-dialog-chip">版本 1.0.1</div>
+        <div class="about-dialog-chip">AI Task Workspace</div>
+      </div>
+      <div class="about-dialog-body">
+        <p>适合处理复杂任务、项目规划与执行追踪，让目标、路径与推进状态留在同一个界面里。</p>
+      </div>
+      <div class="confirm-dialog-actions">
+        <button id="aboutCloseBtn" type="button" class="confirm-dialog-button">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js?v=20260401s"></script>
+</body>
+</html>

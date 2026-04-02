@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>序径</title>
+  <style>
+    @import url("https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap");
+
+    :root {
+      color-scheme: dark;
+      --bg: #04060a;
+      --panel: rgba(255, 255, 255, 0.06);
+      --line: rgba(255, 255, 255, 0.1);
+      --text: rgba(255, 255, 255, 0.96);
+      --muted: rgba(255, 255, 255, 0.56);
+      --accent: rgba(160, 210, 255, 0.92);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 14%, rgba(112, 200, 255, 0.28), rgba(112, 200, 255, 0) 34%),
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 46%),
+        linear-gradient(180deg, #0a101b 0%, #05070b 42%, #04060a 100%);
+      color: var(--text);
+      font-family: "General Sans", "Microsoft YaHei UI", sans-serif;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      inset: auto;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    body::before {
+      top: -80px;
+      left: 50%;
+      width: 520px;
+      height: 280px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(178, 223, 255, 0.24), rgba(178, 223, 255, 0) 72%);
+      filter: blur(28px);
+    }
+
+    body::after {
+      bottom: -120px;
+      right: -100px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(126, 166, 255, 0.16), rgba(126, 166, 255, 0) 70%);
+      filter: blur(36px);
+    }
+
+    .splash-shell {
+      position: relative;
+      width: min(100%, 560px);
+      padding: 40px 40px 34px;
+      border-radius: 32px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
+        rgba(8, 10, 14, 0.68);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 28px 70px rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .splash-shell::before {
+      content: "";
+      position: absolute;
+      top: -90px;
+      left: 50%;
+      width: 320px;
+      height: 220px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(180, 224, 255, 0.16), rgba(180, 224, 255, 0) 72%);
+      filter: blur(22px);
+      pointer-events: none;
+    }
+
+    .brand-mark {
+      width: 88px;
+      height: 88px;
+      object-fit: cover;
+      border-radius: 28px;
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.28),
+        0 0 30px rgba(156, 216, 255, 0.18);
+    }
+
+    .brand-title {
+      margin: 22px 0 0;
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--text);
+    }
+
+    .brand-subtitle {
+      margin: 12px auto 0;
+      max-width: 380px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .brand-status {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(173, 223, 255, 0.14);
+      background: rgba(133, 190, 255, 0.08);
+      color: rgba(230, 242, 255, 0.92);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .brand-status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(160, 210, 255, 0.46);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    .brand-footnote {
+      margin-top: 20px;
+      color: rgba(255, 255, 255, 0.38);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.24); opacity: 0.7; }
+    }
+  </style>
+</head>
+<body>
+  <main class="splash-shell" aria-label="序径启动中">
+    <img class="brand-mark" src="./build/branding/icon.png" alt="序径图标" />
+    <h1 class="brand-title">序径</h1>
+    <p class="brand-subtitle">将复杂目标拆解为清晰路径，逐层细化，直到真正可以开始执行。</p>
+    <div class="brand-status">正在准备工作台</div>
+    <div class="brand-footnote">Taskflow for focused execution</div>
+  </main>
+</body>
+</html>
